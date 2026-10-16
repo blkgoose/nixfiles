@@ -36,16 +36,12 @@ in
     };
   };
 
-  services.homepage-dashboard.services = [
+  dashboard.homeLinks = [
     {
-      "Home" = [
-        {
-          "Calorie" = {
-            icon = "mdi-food-apple";
-            href = "http://192.0.2.10:${toString port}";
-          };
-        }
-      ];
+      "Calorie" = {
+        icon = "mdi-food-apple";
+        href = "http://192.0.2.10:${toString port}";
+      };
     }
   ];
 }
