@@ -10,6 +10,7 @@
     ../../modules/calorie-tracker
     ../../modules/media-server
     ../../modules/transcriber/server.nix
+    (import ../../modules/disk-monitor.nix { ip = "192.0.2.10"; })
   ];
 
   environment.systemPackages = with pkgs; [
