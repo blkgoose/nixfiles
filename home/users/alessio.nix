@@ -4,7 +4,6 @@
     ../modules/3d-printing.nix
     ../modules/core.nix
     ../modules/desktop.nix
-    ../modules/gdrive.nix
     ../modules/dev.nix
     ../modules/git.nix
     ../modules/neovim
