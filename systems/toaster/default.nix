@@ -25,6 +25,10 @@
   boot.extraModulePackages = [ config.boot.kernelPackages.r8168 ];
   boot.blacklistedKernelModules = [ "r8169" ];
   boot.extraModprobeConfig = "options r8168 s5wol=1";
+  boot.kernelParams = [
+    "amdgpu.gpu_recovery=1"
+    "amdgpu.runpm=0"
+  ];
 
   # placed here or it would apply to the work laptop as well
   home-manager.users.alessio.imports = [
