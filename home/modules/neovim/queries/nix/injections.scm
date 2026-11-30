@@ -1,0 +1,1 @@
+/nix/store/xvky3vrfjq39zjaj5l7295k8bxbj6a1b-home-manager-files/.config/nvim/queries/nix/injections.scm
