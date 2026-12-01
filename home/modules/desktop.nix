@@ -1,4 +1,19 @@
-{ pkgs, ... }: {
+{ pkgs, lib, ... }:
+let
+  vesktop = pkgs.unstable.vesktop.overrideAttrs (
+    final: prev: {
+      version = "1.7.2";
+      src = pkgs.fetchFromGitHub {
+        owner = "Vencord";
+        repo = "Vesktop";
+        rev = "v${final.version}";
+        hash = lib.fakeHash;
+      };
+      pnpmDeps = prev.pnpmDeps.overrideAttrs { hash = lib.fakeHash; };
+    }
+  );
+in
+{
   home.packages = with pkgs; [
     spotify
     gimp
