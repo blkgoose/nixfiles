@@ -46,9 +46,9 @@ plugins:
       - genres: ["Horror"]
         includeItemTypes: ["Movie"]
         list_name: "Horror"
-      - genres: ["Music"]
+      - tags: ["musical"]
         includeItemTypes: ["Movie"]
-        list_name: "Musicali"
+        list_name: "Musical"
       - genres: ["Mystery"]
         includeItemTypes: ["Movie"]
         list_name: "Mistero"
