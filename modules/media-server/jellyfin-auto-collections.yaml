@@ -9,3 +9,61 @@ plugins:
     enabled: true
     list_ids:
       - arinbicer/list/mcu
+      - fantic/list/the-hunger-games
+  jellyfin_api:
+    enabled: true
+    list_ids:
+      - genres: ["Action"]
+        includeItemTypes: ["Movie"]
+        list_name: "Azione"
+      - genres: ["Adventure"]
+        includeItemTypes: ["Movie"]
+        list_name: "Avventura"
+      - genres: ["Animation"]
+        includeItemTypes: ["Movie"]
+        list_name: "Animazione"
+      - genres: ["Comedy"]
+        includeItemTypes: ["Movie"]
+        list_name: "Commedia"
+      - genres: ["Crime"]
+        includeItemTypes: ["Movie"]
+        list_name: "Crimine"
+      - genres: ["Documentary"]
+        includeItemTypes: ["Movie"]
+        list_name: "Documentari"
+      - genres: ["Drama"]
+        includeItemTypes: ["Movie"]
+        list_name: "Drammatici"
+      - genres: ["Family"]
+        includeItemTypes: ["Movie"]
+        list_name: "Famiglia"
+      - genres: ["Fantasy"]
+        includeItemTypes: ["Movie"]
+        list_name: "Fantasy"
+      - genres: ["History"]
+        includeItemTypes: ["Movie"]
+        list_name: "Storici"
+      - genres: ["Horror"]
+        includeItemTypes: ["Movie"]
+        list_name: "Horror"
+      - genres: ["Music"]
+        includeItemTypes: ["Movie"]
+        list_name: "Musicali"
+      - genres: ["Mystery"]
+        includeItemTypes: ["Movie"]
+        list_name: "Mistero"
+      - genres: ["Romance"]
+        includeItemTypes: ["Movie"]
+        list_name: "Romantici"
+      - genres: ["Science Fiction"]
+        includeItemTypes: ["Movie"]
+        list_name: "Fantascienza"
+      - genres: ["Thriller"]
+        includeItemTypes: ["Movie"]
+        list_name: "Thriller"
+      - genres: ["War"]
+        includeItemTypes: ["Movie"]
+        list_name: "Guerra"
+      - genres: ["Western"]
+        includeItemTypes: ["Movie"]
+        list_name: "Western"
