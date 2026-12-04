@@ -45,6 +45,12 @@
             };
           }
           {
+            "LazyLibrarian" = {
+              icon = "lazylibrarian.png";
+              href = "http://${ip}:5299";
+            };
+          }
+          {
             "Bazarr" = {
               icon = "bazarr.png";
               href = "http://${ip}:6767";
