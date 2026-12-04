@@ -16,6 +16,12 @@
               href = "http://${ip}:5055";
             };
           }
+          {
+            "Audiobookshelf" = {
+              icon = "audiobookshelf.png";
+              href = "http://${ip}:13378";
+            };
+          }
         ];
       }
       {
