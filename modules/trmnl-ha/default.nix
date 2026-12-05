@@ -12,7 +12,7 @@ in
     volumes = [ "${stateDir}/data:/data" ];
     environmentFiles = [ "${stateDir}/env" ];
     environment = {
-      HOME_ASSISTANT_URL = "http://192.0.2.10:8123";
+      HOME_ASSISTANT_URL = "http://${pkgs.secret "house_local_ip"}:8123";
       KEEP_BROWSER_OPEN = "true";
       TZ = "Europe/Rome";
     };
