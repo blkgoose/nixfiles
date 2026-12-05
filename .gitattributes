@@ -1,2 +1,3 @@
 secrets/** filter=git-crypt diff=git-crypt
 modules/home-assistant/** filter=git-crypt diff=git-crypt
+modules/sito_fly/** filter=git-crypt diff=git-crypt
