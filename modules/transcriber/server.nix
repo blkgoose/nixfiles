@@ -30,8 +30,8 @@ in
       DATA_DIR = "/var/lib/transcriber";
       MODELS = builtins.toJSON [ "large-v3-turbo" ];
       ADMINS = "alessio";
-      WAKE_MAC = "00:00:00:00:00:01";
-      WAKE_BROADCAST = "192.0.2.255";
+      WAKE_MAC = pkgs.secret "sbobina/wake_mac";
+      WAKE_BROADCAST = pkgs.secret "sbobina/wake_broadcast";
     };
     serviceConfig = {
       ExecStartPre = installUsers;
@@ -46,7 +46,7 @@ in
     {
       "Sbobina" = {
         icon = "mdi-microphone";
-        href = "http://192.0.2.10:${toString port}";
+        href = "http://${pkgs.secret "house_local_ip"}:${toString port}";
       };
     }
   ];

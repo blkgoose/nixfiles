@@ -12,7 +12,7 @@
     ../../modules/transcriber/server.nix
     ../../modules/sito_fly
     ../../modules/trmnl-ha
-    (import ../../modules/disk-monitor.nix { ip = "192.0.2.10"; })
+    (import ../../modules/disk-monitor.nix { ip = pkgs.secret "house_local_ip"; })
   ];
 
   environment.systemPackages = with pkgs; [
@@ -31,12 +31,12 @@
 
   networking.interfaces.enp2s0.ipv4.addresses = [
     {
-      address = "192.0.2.10";
+      address = pkgs.secret "house_local_ip";
       prefixLength = 24;
     }
   ];
   networking.interfaces.enp2s0.wakeOnLan.enable = true;
-  networking.defaultGateway = "192.0.2.1";
+  networking.defaultGateway = pkgs.secret "house_gateway";
   networking.nameservers = [
     "8.8.8.8"
     "8.8.4.4"

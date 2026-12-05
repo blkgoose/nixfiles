@@ -1,6 +1,7 @@
 { pkgs, ... }:
 let
-  ip = "192.0.2.10"; # use DNS for better names
+  ip = pkgs.secret "house_local_ip";
+  domain = "${pkgs.secret "duckdns/name"}.duckdns.org";
 in
 {
   imports = [
@@ -8,14 +9,14 @@ in
     ./jellyfin-encoding.nix
     ./jellyfin-proxy.nix
     (import ./duckdns.nix {
-      name = "example";
+      name = pkgs.secret "duckdns/name";
       subdomains = [
         "jellyfin"
         "seerr"
       ];
       token = pkgs.secret "duckdns/token";
     })
-    (import ./homepage.nix { ip = "192.0.2.10"; })
+    (import ./homepage.nix { inherit ip; })
   ];
 
   services.caddy = {
@@ -25,11 +26,11 @@ in
       hash = "sha256-pRbG4jlONeUTv3kStZHOCuXntNfwDlL7x7UzCquS9qc=";
     };
     globalConfig = ''
-      email admin@example.duckdns.org
+      email admin@${domain}
       acme_ca https://acme-v02.api.letsencrypt.org/directory
     '';
     virtualHosts = {
-      "jellyfin.example.duckdns.org" = {
+      "jellyfin.${domain}" = {
         extraConfig = ''
           tls {
             dns duckdns {env.DUCKDNS_TOKEN}
@@ -37,7 +38,7 @@ in
           reverse_proxy localhost:8096
         '';
       };
-      "seerr.example.duckdns.org" = {
+      "seerr.${domain}" = {
         extraConfig = ''
           tls {
             dns duckdns {env.DUCKDNS_TOKEN}
@@ -45,7 +46,7 @@ in
           reverse_proxy localhost:5055
         '';
       };
-      "sbobina.example.duckdns.org" = {
+      "sbobina.${domain}" = {
         extraConfig = ''
           tls {
             dns duckdns {env.DUCKDNS_TOKEN}
@@ -80,7 +81,7 @@ in
       443
       8082
     ];
-    defaultGateway = "192.0.2.1";
+    defaultGateway = pkgs.secret "house_gateway";
     nameservers = [
       "1.1.1.1"
       "8.8.8.8"

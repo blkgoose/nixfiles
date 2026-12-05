@@ -53,7 +53,7 @@ in
       pkgs.coreutils
     ];
     environment = {
-      SERVER_URL = "http://192.0.2.10:8086";
+      SERVER_URL = "http://${pkgs.secret "house_local_ip"}:8086";
       WORK_DIR = "/var/lib/transcriber/work";
       XDG_CACHE_HOME = "/var/lib/transcriber/cache";
       VK_DRIVER_FILES = "/run/opengl-driver/share/vulkan/icd.d/radeon_icd.x86_64.json";

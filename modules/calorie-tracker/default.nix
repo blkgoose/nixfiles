@@ -40,7 +40,7 @@ in
     {
       "Calorie" = {
         icon = "mdi-food-apple";
-        href = "http://192.0.2.10:${toString port}";
+        href = "http://${pkgs.secret "house_local_ip"}:${toString port}";
       };
     }
   ];
