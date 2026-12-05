@@ -1,0 +1,56 @@
+title = "nixfiles"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "lan-ip"
+description = "Private IPv4 address, use pkgs.secret instead"
+regex = '''\b(?:192\.168|10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b'''
+keywords = ["192.168", "10.", "172."]
+
+[[rules.allowlists]]
+paths = [
+  '''^secrets/''',
+  '''^modules/home-assistant/''',
+  '''^modules/sito_fly/''',
+  '''^home/modules/fish/conf/completions/''',
+]
+regexes = ['''^(?:192\.168\.0\.0|10\.0\.0\.0|10\.20\.0\.0)$''']
+
+[[rules]]
+id = "mac-address"
+description = "MAC address, use pkgs.secret instead"
+regex = '''\b(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}\b'''
+keywords = [":"]
+
+[[rules.allowlists]]
+paths = [
+  '''^secrets/''',
+  '''^modules/home-assistant/''',
+  '''^modules/sito_fly/''',
+  '''^home/modules/fish/conf/completions/''',
+]
+regexes = ['''^00:00:00:00:00:0[0-9]$''']
+
+[[rules]]
+id = "duckdns-subdomain"
+description = "DuckDNS subdomain, build it from the duckdns/name secret"
+regex = '''(?i)\b[a-z0-9][a-z0-9-]*\.duckdns\.org\b'''
+keywords = ["duckdns.org"]
+
+[[rules.allowlists]]
+paths = [
+  '''^secrets/''',
+  '''^modules/home-assistant/''',
+  '''^modules/sito_fly/''',
+]
+regexes = ['''(?i)^(?:www|example)\.duckdns\.org$''']
+
+[[allowlists]]
+description = "paths encrypted by git-crypt, checked by the pre-commit hook"
+paths = [
+  '''^secrets/''',
+  '''^modules/home-assistant/''',
+  '''^modules/sito_fly/''',
+]

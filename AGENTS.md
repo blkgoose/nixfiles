@@ -30,6 +30,16 @@ When adding a service that needs one of these, create a new secret file instead 
 - Rounded coordinates, the git author email
 - Nix build hashes (`sha256-...`, `flake.lock`)
 
+## Pre-commit checks
+
+`.githooks/pre-commit` (enable with `git config core.hooksPath .githooks`) runs, in order:
+
+1. Every staged file under `secrets`, `modules/home-assistant` and `modules/sito_fly` must start with `GITCRYPT`, otherwise the commit is refused.
+2. `gitleaks git --staged` with `.gitleaks.toml`: the default rules plus custom rules for private IPv4 addresses, MAC addresses and DuckDNS subdomains. The placeholders `example.duckdns.org` and `00:00:00:00:00:0x` are allowed. The three encrypted paths are skipped, because gitleaks sees their decrypted content.
+3. `nix fmt -- --fail-on-change`.
+
+Never run gitleaks with `-v` or without `--redact` on this repo: it prints the decrypted secrets.
+
 ## History
 
 The history was rewritten on 2026-12-05 to replace the LAN IPs, MACs and DuckDNS name with placeholders (`192.0.2.x`, `00:00:00:00:00:0x`, `example`) and to encrypt old versions of `home-assistant` and `sito_fly`. Do not reintroduce clear text values. Pushing requires an explicit request each time, and a history rewrite needs a bare clone, a backup, a tree-equality check and a leftover scan before the force-push.

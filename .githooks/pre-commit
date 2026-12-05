@@ -1,2 +1,15 @@
 #!/usr/bin/env sh
+set -e
+
+git diff --cached --name-only --diff-filter=ACMR -- secrets modules/home-assistant modules/sito_fly |
+  while IFS= read -r f; do
+    [ "$(git cat-file -s ":$f")" = 0 ] && continue
+    [ "$(git cat-file -p ":$f" | head -c 9 | tr -d '\0')" = GITCRYPT ] || {
+      echo "not encrypted by git-crypt: $f" >&2
+      exit 1
+    }
+  done
+
+nix run nixpkgs#gitleaks -- git --staged --config .gitleaks.toml --no-banner --redact
+
 exec nix fmt -- --fail-on-change
