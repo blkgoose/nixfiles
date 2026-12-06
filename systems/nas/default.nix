@@ -11,6 +11,7 @@
     ../../modules/media-server
     ../../modules/transcriber/server.nix
     ../../modules/sito_fly
+    ../../modules/fido
     ../../modules/trmnl-ha
     (import ../../modules/disk-monitor.nix { ip = pkgs.secret "house_local_ip"; })
   ];

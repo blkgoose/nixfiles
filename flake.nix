@@ -26,6 +26,11 @@
     dms.url = "github:AvengeMedia/DankMaterialShell/stable";
 
     nix-optional-modules.url = "github:danielefongo/nix-optional-modules";
+
+    fido = {
+      url = "git+ssh://git@github.com/blkgoose/fido?ref=master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

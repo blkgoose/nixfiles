@@ -13,6 +13,7 @@ in
       subdomains = [
         "jellyfin"
         "seerr"
+        "fido"
       ];
       token = pkgs.secret "duckdns/token";
     })
