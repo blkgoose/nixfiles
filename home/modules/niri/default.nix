@@ -6,6 +6,7 @@
 }:
 {
   imports = [
+    ./chrome-notifications.nix
     ./shell.nix
     ./swayidle.nix
   ];
