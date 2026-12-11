@@ -13,6 +13,7 @@
     ../../modules/sito_fly
     ../../modules/fido
     ../../modules/trmnl-ha
+    ../../modules/users
     (import ../../modules/disk-monitor.nix { ip = pkgs.secret "house_local_ip"; })
   ];
 
@@ -27,6 +28,15 @@
   programs.fish.enable = true;
 
   users.users.root.shell = pkgs.fish;
+
+  home-manager.backupFileExtension = "backup";
+  home-manager.users.root = {
+    imports = [
+      ../../home/modules/fish
+      ../../home/modules/git.nix
+    ];
+    home.stateVersion = "26.05";
+  };
 
   networking.hostName = "nas";
 
