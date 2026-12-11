@@ -32,11 +32,15 @@
   home-manager.backupFileExtension = "backup";
   home-manager.users.root = {
     imports = [
+      ../../home/modules/claude.nix
       ../../home/modules/fish
       ../../home/modules/git.nix
     ];
+    claude.sessions.nas = "%h/claude";
     home.stateVersion = "26.05";
   };
+
+  users.users.root.linger = true;
 
   networking.hostName = "nas";
 
