@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   mkClaudeService = name: dir: {
     Unit = {
@@ -24,11 +29,16 @@ let
   };
 in
 {
-  systemd.user.services = {
-    claude-ion = mkClaudeService "ion" "%h/proj/ion-og";
-    claude-helion = mkClaudeService "helion" "%h/proj/helion";
-    claude-cation = mkClaudeService "cation" "%h/proj/cation";
-    claude-nix = mkClaudeService "nix" "%h/.config/nix";
-    claude-cad = mkClaudeService "cad" "%h/proj/cad_projects";
+  options.claude.sessions = lib.mkOption {
+    type = lib.types.attrsOf lib.types.str;
+    default = { };
+    example = {
+      nix = "%h/.config/nix";
+    };
+    description = "Claude remote-control sessions to keep running, as session name to working directory. Each becomes the user service claude-<name>.";
   };
+
+  config.systemd.user.services = lib.mapAttrs' (
+    name: dir: lib.nameValuePair "claude-${name}" (mkClaudeService name dir)
+  ) config.claude.sessions;
 }

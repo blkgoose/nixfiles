@@ -34,6 +34,14 @@
   home-manager.users.alessio.imports = [
     ../../home/modules/claude.nix
     {
+      claude.sessions = {
+        ion = "%h/proj/ion-og";
+        helion = "%h/proj/helion";
+        cation = "%h/proj/cation";
+        nix = "%h/.config/nix";
+        cad = "%h/proj/cad_projects";
+      };
+
       niri.extraConfig = ''
 
         output "HDMI-A-2" {
