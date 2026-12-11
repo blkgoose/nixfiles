@@ -2,9 +2,28 @@
 let
   ip = pkgs.secret "house_local_ip";
   domain = "${pkgs.secret "duckdns/name"}.duckdns.org";
+  # Same rotation as NixOS' default, plus masking of session tokens that Jellyfin puts in query strings.
+  accessLog = host: ''
+    output file /var/log/caddy/access-${host}.log {
+      roll_size 100MiB
+      roll_keep 5
+      roll_keep_for 100d
+    }
+    format filter {
+      wrap json
+      fields {
+        request>uri query {
+          replace ApiKey REDACTED
+          replace api_key REDACTED
+        }
+      }
+    }
+  '';
 in
 {
   imports = [
+    (import ./access-watch.nix { inherit ip; })
+    ./fail2ban.nix
     ./arr-stack.nix
     ./jellyfin-encoding.nix
     ./jellyfin-proxy.nix
@@ -13,6 +32,7 @@ in
       subdomains = [
         "jellyfin"
         "seerr"
+        "audiobookshelf"
         "fido"
       ];
       token = pkgs.secret "duckdns/token";
@@ -32,6 +52,7 @@ in
     '';
     virtualHosts = {
       "jellyfin.${domain}" = {
+        logFormat = accessLog "jellyfin.${domain}";
         extraConfig = ''
           tls {
             dns duckdns {env.DUCKDNS_TOKEN}
@@ -40,11 +61,21 @@ in
         '';
       };
       "seerr.${domain}" = {
+        logFormat = accessLog "seerr.${domain}";
         extraConfig = ''
           tls {
             dns duckdns {env.DUCKDNS_TOKEN}
           }
           reverse_proxy localhost:5055
+        '';
+      };
+      "audiobookshelf.${domain}" = {
+        logFormat = accessLog "audiobookshelf.${domain}";
+        extraConfig = ''
+          tls {
+            dns duckdns {env.DUCKDNS_TOKEN}
+          }
+          reverse_proxy localhost:13378
         '';
       };
       "sbobina.${domain}" = {
