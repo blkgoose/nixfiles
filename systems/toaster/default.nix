@@ -1,4 +1,10 @@
-{ config, nixos-hardware, ... }: {
+{
+  config,
+  pkgs,
+  nixos-hardware,
+  ...
+}:
+{
   imports = [
     ./hardware-configuration.nix
     nixos-hardware.nixosModules.common-gpu-amd
@@ -60,7 +66,10 @@
 
   services.openssh.enable = true;
 
-  services.tailscale.enable = true;
+  services.tailscale = {
+    enable = true;
+    package = pkgs.unstable.tailscale;
+  };
 
   services.hardware.bolt.enable = true;
 
